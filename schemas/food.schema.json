@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "nutrition": {
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Nutrition",
+      "type": "integer"
+    },
+    "saturation_modifier": {
+      "maximum": 2.0,
+      "minimum": 0.0,
+      "title": "Saturation Modifier",
+      "type": "number"
+    },
+    "eat_duration_ticks": {
+      "maximum": 200,
+      "minimum": 4,
+      "title": "Eat Duration Ticks",
+      "type": "integer"
+    },
+    "always_edible": {
+      "default": false,
+      "title": "Always Edible",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "nutrition",
+    "saturation_modifier",
+    "eat_duration_ticks"
+  ],
+  "title": "FoodSpec",
+  "type": "object"
+}

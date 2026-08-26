@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "curry_a41e67",
+  "type": "food",
+  "display_name": "カレー",
+  "description": "スパイスの香りが食欲をそそる温かいカレー。",
+  "rarity": "common",
+  "stack_size": 16,
+  "tags": [],
+  "food": {
+    "nutrition": 8,
+    "saturation_modifier": 0.8,
+    "eat_duration_ticks": 32,
+    "always_edible": false
+  },
+  "effects": [
+    {
+      "effect_id": "minecraft:speed",
+      "duration_ticks": 200,
+      "amplifier": 0,
+      "probability": 1.0
+    }
+  ],
+  "texture": {
+    "style": "vanilla",
+    "prompt": "a warm bowl of Japanese curry with rice",
+    "asset_id": "curry_a41e67"
+  },
+  "metadata": {
+    "original_prompt": "食べると10秒間足が速くなるカレーを追加して"
+  }
+}

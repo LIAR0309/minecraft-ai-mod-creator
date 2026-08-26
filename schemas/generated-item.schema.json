@@ -1,0 +1,234 @@
+{
+  "$defs": {
+    "EffectSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "effect_id": {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$",
+          "title": "Effect Id",
+          "type": "string"
+        },
+        "duration_ticks": {
+          "maximum": 72000,
+          "minimum": 1,
+          "title": "Duration Ticks",
+          "type": "integer"
+        },
+        "amplifier": {
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Amplifier",
+          "type": "integer"
+        },
+        "probability": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "effect_id",
+        "duration_ticks",
+        "amplifier",
+        "probability"
+      ],
+      "title": "EffectSpec",
+      "type": "object"
+    },
+    "FoodSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "nutrition": {
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Nutrition",
+          "type": "integer"
+        },
+        "saturation_modifier": {
+          "maximum": 2.0,
+          "minimum": 0.0,
+          "title": "Saturation Modifier",
+          "type": "number"
+        },
+        "eat_duration_ticks": {
+          "maximum": 200,
+          "minimum": 4,
+          "title": "Eat Duration Ticks",
+          "type": "integer"
+        },
+        "always_edible": {
+          "default": false,
+          "title": "Always Edible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "nutrition",
+        "saturation_modifier",
+        "eat_duration_ticks"
+      ],
+      "title": "FoodSpec",
+      "type": "object"
+    },
+    "ItemMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "original_prompt": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Original Prompt",
+          "type": "string"
+        },
+        "normalized_prompt": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Normalized Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "original_prompt",
+        "normalized_prompt"
+      ],
+      "title": "ItemMetadata",
+      "type": "object"
+    },
+    "ItemType": {
+      "enum": [
+        "food",
+        "generic_item"
+      ],
+      "title": "ItemType",
+      "type": "string"
+    },
+    "Rarity": {
+      "enum": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "title": "Rarity",
+      "type": "string"
+    },
+    "TextureSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "const": "vanilla",
+          "default": "vanilla",
+          "title": "Style",
+          "type": "string"
+        },
+        "prompt": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "asset_id": {
+          "maxLength": 48,
+          "minLength": 2,
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "title": "Asset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt",
+        "asset_id"
+      ],
+      "title": "TextureSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "id": {
+      "maxLength": 48,
+      "minLength": 2,
+      "pattern": "^[a-z][a-z0-9_]{1,47}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "type": {
+      "$ref": "#/$defs/ItemType"
+    },
+    "display_name": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Display Name",
+      "type": "string"
+    },
+    "description": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "rarity": {
+      "$ref": "#/$defs/Rarity",
+      "default": "common"
+    },
+    "stack_size": {
+      "maximum": 64,
+      "minimum": 1,
+      "title": "Stack Size",
+      "type": "integer"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Tags",
+      "type": "array"
+    },
+    "food": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FoodSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "effects": {
+      "items": {
+        "$ref": "#/$defs/EffectSpec"
+      },
+      "maxItems": 8,
+      "title": "Effects",
+      "type": "array"
+    },
+    "texture": {
+      "$ref": "#/$defs/TextureSpec"
+    },
+    "metadata": {
+      "$ref": "#/$defs/ItemMetadata"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "display_name",
+    "description",
+    "stack_size",
+    "texture",
+    "metadata"
+  ],
+  "title": "GeneratedItemSpec",
+  "type": "object"
+}

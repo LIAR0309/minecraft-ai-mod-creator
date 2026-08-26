@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "aimodcreator",
+  "version": "${version}",
+  "name": "AI MOD Creator",
+  "description": "Create safe, structured Minecraft items from natural language.",
+  "authors": ["Liar"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.liar.aimodcreator.AiModCreator"],
+    "client": ["com.liar.aimodcreator.client.AiModCreatorClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
+
