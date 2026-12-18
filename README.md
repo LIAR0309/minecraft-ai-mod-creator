@@ -1,5 +1,7 @@
 # AI MOD Creator
 
+[English](README.md) | [日本語](README.ja.md)
+
 [![CI](https://github.com/LIAR0309/minecraft-ai-mod-creator/actions/workflows/ci.yml/badge.svg)](https://github.com/LIAR0309/minecraft-ai-mod-creator/actions/workflows/ci.yml)
 
 **Turn a natural-language request into a validated, persistent Minecraft item—without executing model-generated code.**
